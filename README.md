@@ -1,57 +1,54 @@
-# dbt at {company_name}
+# dbt Analytics Engineering
 
-Welcome to the {company_name} dbt project!
+[Engineering portfolio](https://github.com/vinod176singh) · **Existing dbt project; configuration and executable models require review.**
 
-## What is dbt?
+## Overview
 
-dbt is a powerful tool that represents the "T" (Transform) in an ELT data processing pipeline. dbt uses the compute power of
-modern data warehouses to run transformations within your data warehouse. The reason ELT (and thus dbt) is such a strong modern
-analytics design pattern is because your source data and your transformed data all live in the same place, and your business logic that defines how the source data becomes transformed data is well-defined and well-tested. It pairs particularly well
-with Extract and Load tools like Fivetran, and on top of powerful yet user-friendly warehouses like Snowflake.
+Version-controlled analytics transformations and trustworthy data models. This repository documents engineering approaches and develops examples intended to demonstrate practical data engineering decisions.
 
-dbt manages all data definition statements, environment management, test execution, and schema changes for you (to name just a few) in
-a version-controlled and familiar language, making it a perfect tools to allow analytics engineers to focus on insights & analytics. dbt is written using SQL, YAML and a bit of Jinja, so it shouldn't be too difficult to jump into for a data analyst or data engineer!
+## Business problem
 
-dbt is a great complement to BI tools as well - serving as an early transformation layer to handle data testing, database
-documentation, incremental processing, complex DAG dependencies, notifications and data freshness, while the BI tool represents the
-business data model, semantic layer and data visualization for business intelligence.
+Enterprise teams need dependable, maintainable data systems with clear operational ownership, predictable performance and trustworthy outputs. This repository focuses on version-controlled analytics transformations and trustworthy data models.
 
-## dbt's Role in the {company_name} Data Stack
+## Proposed architecture
 
-At {company_name}, dbt contains all the data cleansing, warehouse design and business logic as transformations (known in dbt as models) to
-transform the raw data in the Snowflake data lake to the analytics-ready Snowflake data warehouse. As such, it plays a crucial role in establishing governance, data trust and surfacing analytics-ready tables to BI and other data consumers.
+The diagram is a conceptual target, not a claim of a deployed system.
 
-dbt's generated documentation also serves as a great reference point and source of truth for new and experienced data team members to
-understand {company_name}'s data model, DAGs and centralized documentation on our data lake and data warehouse.
+```mermaid
+flowchart TD
+    A["Raw sources"] --> B["staging models"] --> C["intermediate models"] --> D["marts"]
+```
 
-## Using the dbt Project
+## Technology and engineering concepts
 
-After first pull down the project, start by running the following:
+| Area | Focus |
+|---|---|
+| Technology | dbt, SQL, Jinja |
+| Engineering | Model dependencies, tests, documentation, incremental models and lineage |
+| Reliability | Validation, repeatable execution and clear failure handling |
+| Security | Synthetic or public data; no credentials or client data |
 
-- dbt deps
-- dbt seed
+## Practical use cases
 
-This will install all dependent packages, and loading any data seeds to your dev schema in the warehouse.
+- Apply the architecture to an illustrative enterprise data workload.
+- Compare design alternatives and document operational trade-offs.
+- Build reproducible examples with testable outputs and clear assumptions.
 
-The below commands are commonly used on the day-to-day when developing with dbt to QA, run and test DAGs and transformation outputs.
+## Existing material and execution
 
-- dbt compile
-- dbt run
-- dbt test
+An existing dbt project is present. Review its models, dependencies and connection configuration before running it. Typical commands after configuration: `dbt deps`, `dbt compile`, `dbt run`, `dbt test`, `dbt docs generate`.
 
-Finally, try running the following commands to get started by viewing the project documentation:
+## Development roadmap
 
-- dbt docs generate
-- dbt docs serve
+- Document a concrete business scenario and design decisions.
+- Add self-contained examples using synthetic data.
+- Add automated checks, execution instructions and expected results.
+- Document limitations, performance considerations and operational practices.
 
-A full list of commands can be found [here](https://docs.getdbt.com/reference/dbt-commands/). The `dbt run` docs in particular are worth
-knowing well in order to understand how to run only certain models, rather than executing all models every time while you're developing
-in dbt.
+## Implementation status
 
-### Resources
+Existing dbt project; configuration and executable models require review. Architecture and roadmap sections describe intended work, not completed features.
 
-- Check out the [Data Team Handbook](link) for more information on the full data stack, shared team scripts and a sample profiles.yml.
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [dbt chat](http://slack.getdbt.com/) on Slack for live discussions and support
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Portfolio context
+
+See [Data Quality Inspector](https://github.com/vinod176singh/data-quality-inspector) for the active flagship project and the [portfolio index](https://github.com/vinod176singh) for related repositories.
